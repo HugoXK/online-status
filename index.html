@@ -52,30 +52,14 @@ h2{font-size:20px;margin:30px 0 10px}.table-wrap{overflow-x:auto;border:1px soli
     </tbody>
   </table></div>
 
-  <h2>Platform</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Check</th><th>Entry</th><th>Result</th><th>Detail</th></tr></thead>
-    <tbody data-group="platform">
-      <tr data-service="landing"><td data-label="Check">Landing</td><td data-label="Entry">hugoxk.online</td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Detail">Static edge · nginx</td></tr>
-      <tr data-service="cloudflared"><td data-label="Check">Cloudflare Tunnel</td><td data-label="Entry">127.0.0.1:20241/ready</td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Detail">Public edge</td></tr>
-      <tr data-service="model-router"><td data-label="Check">Model Router</td><td data-label="Entry">127.0.0.1:8081/healthz</td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Detail">Internal routing</td></tr>
-      <tr data-service="fledge-backup"><td data-label="Check">Fledge Backup</td><td data-label="Entry">fledge-data/backups</td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Detail">Daily encrypted backup <span class="svc-detail" data-cell="detail"></span></td></tr>
-      <tr data-service="external"><td data-label="Check">External Edge</td><td data-label="Entry">public HTTPS</td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Detail">Five-minute public probe <span class="svc-detail" data-cell="detail"></span></td></tr>
-    </tbody>
-  </table></div>
-
   <div class="facts">
     <div class="fact"><span>Source</span><b data-source>—</b></div>
     <div class="fact"><span>Mirrored</span><b data-mirrored>—</b></div>
-    <div class="fact"><span>Fledge</span><b data-release>—</b></div>
-    <div class="fact"><span>Queue</span><b data-queue>—</b></div>
-    <div class="fact"><span>Backup</span><b data-backup>—</b></div>
-    <div class="fact"><span>Tunnel</span><b data-tunnel>—</b></div>
   </div>
 
   <h2>Recent changes</h2>
   <ul class="events" data-events></ul>
-  <p class="note">This page is a fallback, not a replacement for the main status page. The live endpoint is <a href="https://hugoxk.online/api/status">hugoxk.online/api/status</a>. The mirror issue is public and contains health metadata only.</p>
+  <p class="note">This page reads the live public status every 30 seconds and falls back to the last successful mirror during outages. The endpoint is <a href="https://hugoxk.online/api/status">hugoxk.online/api/status</a>. The mirror issue is public and contains health metadata only.</p>
 </main>
 <footer>© 2026 HUGOXK // LAB · external status mirror on GitHub Pages</footer>
 <script>
@@ -93,7 +77,7 @@ h2{font-size:20px;margin:30px 0 10px}.table-wrap{overflow-x:auto;border:1px soli
   const set = (selector, value) => { const el = $(selector); if (el) el.textContent = value; };
   function render(data, source, detail) {
     const services = (data && data.services) || {};
-    const stats = { public: { ok: 0, total: 0 }, platform: { ok: 0, total: 0 } };
+    const stats = { public: { ok: 0, total: 0 } };
     for (const row of Array.from(document.querySelectorAll('[data-service]'))) {
       const s = services[row.dataset.service];
       const cell = row.querySelector('[data-cell="result"]');
@@ -111,22 +95,16 @@ h2{font-size:20px;margin:30px 0 10px}.table-wrap{overflow-x:auto;border:1px soli
       else { value.textContent = 'offline'; cell.classList.add('state-down'); }
       extra.textContent = s.detail || '';
     }
-    const p = (data && data.platform) || {};
-    set('[data-release]', p.release ? `${p.release.version || '—'} / ${p.release.commit || '—'}` : '—');
-    set('[data-queue]', p.queueDispatch ? 'on' : 'off');
-    set('[data-backup]', p.backup || '—');
-    set('[data-tunnel]', p.tunnel ? 'ready' : 'offline');
     set('[data-source]', source);
     set('[data-mirrored]', detail.mirroredAt ? fmt(detail.mirroredAt) : '—');
     const banner = $('[data-banner]');
     const title = $('[data-title]');
     const summary = $('[data-summary]');
     const publicBad = stats.public.total - stats.public.ok;
-    const platformBad = stats.platform.total - stats.platform.ok;
     banner.classList.remove('ok', 'warn', 'down');
     if (source === 'live') {
-      banner.classList.add(publicBad === 0 && platformBad === 0 ? 'ok' : publicBad === 0 ? 'warn' : 'down');
-      title.textContent = publicBad === 0 && platformBad === 0 ? 'Live · all platform checks green' : publicBad === 0 ? 'Live · platform checks degraded' : 'Live · public services degraded';
+      banner.classList.add(publicBad === 0 ? 'ok' : 'down');
+      title.textContent = publicBad === 0 ? 'Live · all services green' : 'Live · services degraded';
     } else if (detail.mirrorOk === false) {
       banner.classList.add('down');
       title.textContent = 'Live unreachable · showing last known';
@@ -134,7 +112,7 @@ h2{font-size:20px;margin:30px 0 10px}.table-wrap{overflow-x:auto;border:1px soli
       banner.classList.add('warn');
       title.textContent = 'External mirror · last successful update';
     }
-    summary.textContent = `public ${stats.public.ok}/${stats.public.total} · platform ${stats.platform.ok}/${stats.platform.total}`;
+    summary.textContent = `${stats.public.ok}/${stats.public.total} services online`;
     set('[data-at]', fmt(data && data.at));
     const list = $('[data-events]');
     if (list) {
