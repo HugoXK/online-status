@@ -31,20 +31,24 @@ h2{font-size:20px;margin:30px 0 10px}.table-wrap{overflow-x:auto;border:1px soli
     <span class="kicker">External status mirror · GitHub Pages</span>
     <h1>Platform <em>status.</em></h1>
     <p class="lead">This page is hosted independently on GitHub Pages. It reads the live status when the main endpoint is reachable, and falls back to the last successful mirror when it is not.</p>
-    <div class="banner" data-banner><span class="dot"></span><b data-title>Checking…</b><span data-summary></span><span class="meta" data-at>—</span></div>
+    <div class="banner" role="status" aria-live="polite" data-banner><span class="dot"></span><b data-title>Checking…</b><span data-summary></span><span class="meta" data-at>—</span></div>
   </section>
 
   <h2>Public services</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Service</th><th>Entry</th><th>Result</th><th>Access</th></tr></thead>
     <tbody data-group="public">
-      <tr data-static="true"><td data-label="Service">AgentDescent</td><td data-label="Entry"><a href="https://agentdescent.hugoxk.online/">agentdescent.hugoxk.online</a></td><td data-label="Result" class="state-ok">static</td><td data-label="Access">Framework · public</td></tr>
+      <tr data-service="fledge"><td data-label="Service">Fledge</td><td data-label="Entry"><a href="https://fledge.hugoxk.online/">fledge.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Online service · approval</td></tr>
       <tr data-service="flybot"><td data-label="Service">FlyBot</td><td data-label="Entry"><a href="https://flybot.hugoxk.online/">flybot.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Online service · invite-only</td></tr>
-      <tr data-service="sciencediscovery"><td data-label="Service">ScienceDiscovery</td><td data-label="Entry"><a href="https://sciencediscovery.hugoxk.online/">sciencediscovery.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Online service · GitHub SSO</td></tr>
-      <tr data-service="bot-social"><td data-label="Service">Bot Social</td><td data-label="Entry"><a href="https://social.hugoxk.online/ui">social.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Online service · FlyBot extension</td></tr>
-      <tr data-service="fledge"><td data-label="Service">Fledge</td><td data-label="Entry"><a href="https://fledge.hugoxk.online/">fledge.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Online service · GitHub login</td></tr>
-      <tr data-service="portal"><td data-label="Service">Portal</td><td data-label="Entry"><a href="https://portal.hugoxk.online/">portal.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Console · Cloudflare Access</td></tr>
-      <tr data-service="docs"><td data-label="Service">Fledge Docs</td><td data-label="Entry"><a href="https://fledge-docs.hugoxk.online/docs/">fledge-docs.hugoxk.online/docs</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Static documentation</td></tr>
+      <tr data-service="launchpad"><td data-label="Service">LaunchPad</td><td data-label="Entry"><a href="https://launchpad.hugoxk.online/">launchpad.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Online service · GitHub SSO via Portal</td></tr>
+      <tr data-service="bot-social"><td data-label="Service">Bot Social</td><td data-label="Entry"><a href="https://social.hugoxk.online/ui">social.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Online service · public (FlyBot extension)</td></tr>
+      <tr data-service="sciencediscovery"><td data-label="Service">ScienceDiscovery</td><td data-label="Entry"><a href="https://sciencediscovery.hugoxk.online/">sciencediscovery.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Online service · invite-only (GitHub SSO)</td></tr>
+      <tr data-service="janus"><td data-label="Service">Janus</td><td data-label="Entry"><a href="https://janus.hugoxk.online/">janus.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Agent Lab · research preview (Labs login)</td></tr>
+      <tr data-service="latent"><td data-label="Service">Latent</td><td data-label="Entry"><a href="https://latent.hugoxk.online/">latent.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Agent Lab · alpha (Labs login)</td></tr>
+      <tr data-service="lares"><td data-label="Service">Lares</td><td data-label="Entry"><a href="https://lares.hugoxk.online/">lares.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Agent Lab · in development (Labs login)</td></tr>
+      <tr data-service="daythread"><td data-label="Service">Daythread</td><td data-label="Entry"><a href="https://daythread.hugoxk.online/">daythread.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Agent Lab · working baseline (Labs login)</td></tr>
+      <tr data-service="portal"><td data-label="Service">Portal</td><td data-label="Entry"><a href="https://portal.hugoxk.online/">portal.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Console · invite-only (Cloudflare Access)</td></tr>
+      <tr data-service="docs"><td data-label="Service">Product Docs</td><td data-label="Entry"><a href="https://docs.janus.hugoxk.online/">docs.janus.hugoxk.online</a></td><td data-label="Result" data-cell="result" class="state-checking">—</td><td data-label="Access">Janus / Latent / Lares / Daythread · static</td></tr>
     </tbody>
   </table></div>
 
@@ -93,16 +97,19 @@ h2{font-size:20px;margin:30px 0 10px}.table-wrap{overflow-x:auto;border:1px soli
     for (const row of Array.from(document.querySelectorAll('[data-service]'))) {
       const s = services[row.dataset.service];
       const cell = row.querySelector('[data-cell="result"]');
-      const extra = row.querySelector('[data-cell="detail"]');
       if (!cell) continue;
+      let extra = row.querySelector('[data-cell="detail"]');
+      if (!extra) { extra = document.createElement('span'); extra.className = 'svc-detail'; extra.dataset.cell = 'detail'; cell.appendChild(extra); }
+      let value = cell.querySelector('[data-cell="value"]');
+      if (!value) { value = document.createElement('span'); value.dataset.cell = 'value'; cell.textContent = ''; cell.append(value, extra); }
       cell.classList.remove('state-checking', 'state-ok', 'state-warn', 'state-down');
-      if (!s) { cell.textContent = 'unknown'; cell.classList.add('state-down'); continue; }
+      if (!s) { value.textContent = 'unknown'; cell.classList.add('state-down'); continue; }
       const group = row.closest('[data-group]')?.dataset.group || 'public';
       stats[group].total += 1;
-      if (s.ok) { stats[group].ok += 1; cell.textContent = (s.ms ?? 0) + 'ms'; cell.classList.add('state-ok'); }
-      else if (s.state === 'degraded') { cell.textContent = 'degraded'; cell.classList.add('state-warn'); }
-      else { cell.textContent = 'offline'; cell.classList.add('state-down'); }
-      if (extra && s.detail) extra.textContent = s.detail;
+      if (s.ok) { stats[group].ok += 1; value.textContent = (s.ms ?? 0) + 'ms'; cell.classList.add('state-ok'); }
+      else if (s.state === 'degraded') { value.textContent = 'degraded'; cell.classList.add('state-warn'); }
+      else { value.textContent = 'offline'; cell.classList.add('state-down'); }
+      extra.textContent = s.detail || '';
     }
     const p = (data && data.platform) || {};
     set('[data-release]', p.release ? `${p.release.version || '—'} / ${p.release.commit || '—'}` : '—');
